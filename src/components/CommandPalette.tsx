@@ -118,7 +118,7 @@ export function CommandPalette({
       >
         {/* Search Bar */}
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-[var(--color-border)]">
-          <Search className="w-4 h-4 text-[#d4547e] shrink-0" />
+          <Search className="w-4 h-4 text-[var(--color-primary-text)] shrink-0" />
           <input
             autoFocus
             value={query}
@@ -141,35 +141,32 @@ export function CommandPalette({
           <button
             type="button"
             onClick={() => navigate(`/${locale}/contact`)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#d4547e] text-white hover:bg-[#a83d62] transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-[#550000] text-white hover:bg-[#750000] transition-colors"
           >
             <Mail className="w-3.5 h-3.5" />
-            {t.reachOut}
+            <span>{t.reachOut}</span>
           </button>
           <button
             type="button"
             onClick={switchLocale}
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
           >
-            <Globe className="w-3.5 h-3.5 text-[#d4547e]" />
-            {t.language}
+            <Globe className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
+            <span>{t.language}</span>
           </button>
           <button
             type="button"
             onClick={toggleTheme}
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)] transition-colors"
           >
-            {theme === "dark" ? (
-              <>
+            <span key={theme} className="inline-flex items-center gap-1.5">
+              {theme === "dark" ? (
                 <Sun className="w-3.5 h-3.5 text-amber-400" />
-                {t.themeLight}
-              </>
-            ) : (
-              <>
-                <Moon className="w-3.5 h-3.5 text-[#d4547e]" />
-                {t.themeDark}
-              </>
-            )}
+              ) : (
+                <Moon className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
+              )}
+              <span>{theme === "dark" ? t.themeLight : t.themeDark}</span>
+            </span>
           </button>
         </div>
 
@@ -191,7 +188,7 @@ export function CommandPalette({
                       className="w-full flex items-center justify-between px-3 py-2 rounded-xl text-sm text-[var(--color-text)] hover:bg-[var(--color-card-hover)] transition-colors text-left"
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 text-[#d4547e]" />
+                        <Icon className="w-4 h-4 text-[var(--color-primary-text)]" />
                         {item.label}
                       </span>
                       <ArrowUpRight className="w-3.5 h-3.5 text-[var(--color-text-tertiary)]" />

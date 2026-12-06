@@ -39,25 +39,25 @@ export function Footer({
               </p>
               <ul className="space-y-2 text-[var(--color-text-secondary)]">
                 <li>
-                  <Link href={`/${locale}`} className="hover:text-[#e07a9c] transition-colors">
+                  <Link href={`/${locale}`} className="hover:text-[var(--color-primary-text)] transition-colors">
                     {t.nav.home}
                   </Link>
                 </li>
                 <li>
                   <Link
                     href={`/${locale}/projects`}
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     {t.nav.projects}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${locale}/blog`} className="hover:text-[#e07a9c] transition-colors">
+                  <Link href={`/${locale}/blog`} className="hover:text-[var(--color-primary-text)] transition-colors">
                     {t.nav.blog}
                   </Link>
                 </li>
                 <li>
-                  <Link href={`/${locale}/wall`} className="hover:text-[#e07a9c] transition-colors">
+                  <Link href={`/${locale}/wall`} className="hover:text-[var(--color-primary-text)] transition-colors">
                     {t.nav.wall}
                   </Link>
                 </li>
@@ -72,7 +72,7 @@ export function Footer({
                 <li>
                   <Link
                     href={`/${locale}/privacy`}
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     {t.footer.privacy}
                   </Link>
@@ -80,7 +80,7 @@ export function Footer({
                 <li>
                   <Link
                     href={`/${locale}/terms`}
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     {t.footer.terms}
                   </Link>
@@ -98,7 +98,7 @@ export function Footer({
                     href={settings.social_github}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     GitHub
                   </a>
@@ -108,7 +108,7 @@ export function Footer({
                     href={settings.social_linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     LinkedIn
                   </a>
@@ -116,7 +116,7 @@ export function Footer({
                 <li>
                   <a
                     href={`mailto:${settings.social_email}`}
-                    className="hover:text-[#e07a9c] transition-colors"
+                    className="hover:text-[var(--color-primary-text)] transition-colors"
                   >
                     Email
                   </a>

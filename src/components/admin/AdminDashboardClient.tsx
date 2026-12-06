@@ -186,17 +186,20 @@ export function AdminDashboardClient({
   ) => {
     setBusy(true);
     try {
-      const isUuid = existingId && /^[0-9a-f-]{36}$/i.test(existingId);
+      const isLocalMode = !data?.supabaseConnected;
+      const shouldUpdate = Boolean(
+        existingId && (isLocalMode || /^[0-9a-f-]{36}$/i.test(existingId))
+      );
       const res = await fetch("/api/admin/resource", {
-        method: isUuid ? "PUT" : "POST",
+        method: shouldUpdate ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(isUuid ? { table, id: existingId, record } : { table, record }),
+        body: JSON.stringify(shouldUpdate ? { table, id: existingId, record } : { table, record }),
       });
       const json = await res.json();
       if (!res.ok) {
         notify("err", json.error || "Gagal menyimpan data.");
       } else {
-        notify("ok", "Berhasil disimpan ke Supabase!");
+        notify("ok", "Berhasil disimpan!");
         onDone?.();
         await refreshData();
       }
@@ -206,8 +209,8 @@ export function AdminDashboardClient({
   };
 
   const deleteResource = async (table: string, id: string) => {
-    if (!/^[0-9a-f-]{36}$/i.test(id)) {
-      notify("err", "Item ini adalah data contoh bawaan. Klik 'Seed Supabase' dulu untuk menyimpan & mengeditnya.");
+    if (data?.supabaseConnected && !/^[0-9a-f-]{36}$/i.test(id)) {
+      notify("err", "Item ini adalah data contoh bawaan. Klik 'Seed Data Awal ke Supabase' dulu untuk menyimpannya.");
       return;
     }
     setBusy(true);
@@ -233,7 +236,7 @@ export function AdminDashboardClient({
     return (
       <div className="min-h-screen flex items-center justify-center px-4 bg-[var(--color-bg)]">
         <div className="w-full max-w-md rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8 shadow-2xl">
-          <div className="w-12 h-12 rounded-2xl bg-[#d4547e]/15 text-[#e07a9c] flex items-center justify-center mb-5">
+          <div className="w-12 h-12 rounded-2xl bg-[#550000]/15 text-[var(--color-primary-text)] flex items-center justify-center mb-5">
             <Lock className="w-6 h-6" />
           </div>
           <h1 className="text-2xl font-black text-[var(--color-text)]">Admin Panel</h1>
@@ -253,14 +256,14 @@ export function AdminDashboardClient({
             <button
               type="submit"
               disabled={loggingIn}
-              className="w-full py-3 rounded-full text-sm font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] transition-colors disabled:opacity-60"
+              className="w-full py-3 rounded-full text-sm font-semibold bg-[#550000] text-white hover:bg-[#750000] transition-colors disabled:opacity-60"
             >
               {loggingIn ? "Memeriksa..." : "Masuk ke Dashboard"}
             </button>
           </form>
 
           <div className="mt-6 pt-4 border-t border-[var(--color-border)] flex items-center justify-between text-xs text-[var(--color-text-tertiary)]">
-            <Link href="/en" className="hover:text-[#e07a9c]">
+            <Link href="/en" className="hover:text-[var(--color-primary-text)]">
               ← Kembali ke Portofolio
             </Link>
           </div>
@@ -347,7 +350,7 @@ export function AdminDashboardClient({
               className="p-1.5 rounded-lg hover:bg-[var(--color-bg-tertiary)]"
               title="Refresh"
             >
-              <RefreshCw className={`w-4 h-4 ${busy ? "animate-spin text-[#d4547e]" : ""}`} />
+              <RefreshCw className={`w-4 h-4 ${busy ? "animate-spin text-[var(--color-primary-text)]" : ""}`} />
             </button>
           </div>
 
@@ -365,7 +368,7 @@ export function AdminDashboardClient({
                   }}
                   className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors text-left ${
                     active
-                      ? "bg-[#d4547e]/15 text-[#e07a9c] border border-[#d4547e]/35"
+                      ? "bg-[#550000]/15 text-[var(--color-primary-text)] border border-[#801515]/35"
                       : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] border border-transparent"
                   }`}
                 >
@@ -381,7 +384,7 @@ export function AdminDashboardClient({
           <Link
             href="/id"
             target="_blank"
-            className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium border border-[var(--color-border)] hover:border-[#d4547e]"
+            className="flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-medium border border-[var(--color-border)] hover:border-[#801515]"
           >
             <ExternalLink className="w-3.5 h-3.5" />
             Lihat Website
@@ -413,7 +416,7 @@ export function AdminDashboardClient({
                 type="button"
                 onClick={seedSupabase}
                 disabled={busy || !data.supabaseConnected}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold bg-[#550000] text-white hover:bg-[#750000] disabled:opacity-50"
               >
                 <Database className="w-4 h-4" />
                 Seed Data Awal ke Supabase
@@ -436,12 +439,12 @@ export function AdminDashboardClient({
                 />
                 {data.supabaseConnected
                   ? "Supabase Terhubung & Aktif"
-                  : "Mode Preview Lokal — Supabase Belum Dikonfigurasi"}
+                  : "Mode Penyimpanan Lokal Aktif (Supabase Belum Diisi)"}
               </div>
               <p className="mt-2 text-xs text-[var(--color-text-secondary)] leading-relaxed">
                 {data.supabaseConnected
                   ? "Semua perubahan yang kamu simpan di panel admin langsung tersimpan ke PostgreSQL & Storage Supabase. Klik 'Seed Data Awal ke Supabase' jika tabel masih kosong."
-                  : "Untuk mengaktifkan penyimpanan permanen di Supabase: (1) Buat project di supabase.com, (2) Jalankan file supabase/schema.sql di SQL Editor Supabase, (3) Isi NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, dan SUPABASE_SERVICE_ROLE_KEY di file .env.local lalu restart server."}
+                  : "Perubahan profil, proyek, CV upload, dan lainnya saat ini tersimpan otomatis di penyimpanan lokal (data/ & public/uploads/). Jika ingin pindah ke cloud Supabase, isi NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY, dan SUPABASE_SERVICE_ROLE_KEY di .env.local lalu jalankan supabase/schema.sql."}
               </p>
             </div>
 
@@ -461,9 +464,9 @@ export function AdminDashboardClient({
                   key={card.label}
                   type="button"
                   onClick={() => setTab(card.target)}
-                  className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 text-left hover:border-[#d4547e]/60 transition-colors"
+                  className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 text-left hover:border-[#801515]/60 transition-colors"
                 >
-                  <div className="text-2xl font-black text-[#e07a9c]">{card.count}</div>
+                  <div className="text-2xl font-black text-[var(--color-primary-text)]">{card.count}</div>
                   <div className="mt-1 text-xs text-[var(--color-text-secondary)]">{card.label}</div>
                 </button>
               ))}
@@ -479,14 +482,14 @@ export function AdminDashboardClient({
               <button
                 type="submit"
                 disabled={busy}
-                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62]"
+                className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#550000] text-white hover:bg-[#750000]"
               >
                 {busy ? "Menyimpan..." : "Simpan Perubahan"}
               </button>
             </div>
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 space-y-4">
-              <h2 className="font-bold text-sm text-[#e07a9c]">Hero & Identitas</h2>
+              <h2 className="font-bold text-sm text-[var(--color-primary-text)]">Hero & Identitas</h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <Field
                   label="Monogram Logo"
@@ -541,7 +544,7 @@ export function AdminDashboardClient({
             </div>
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 space-y-4">
-              <h2 className="font-bold text-sm text-[#e07a9c]">About, Globe, Pendidikan & CV</h2>
+              <h2 className="font-bold text-sm text-[var(--color-primary-text)]">About, Globe, Pendidikan & CV</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <TextAreaField
                   label="Bio (EN)"
@@ -607,14 +610,17 @@ export function AdminDashboardClient({
                   folder="cv"
                   accept=".pdf,application/pdf"
                   label="Upload CV (PDF)"
-                  onUploaded={(url) => setSettingsForm({ ...settingsForm, cv_url: url })}
+                  onUploaded={(url) => {
+                    setSettingsForm({ ...settingsForm, cv_url: url });
+                    notify("ok", "CV berhasil diupload! Jangan lupa klik 'Simpan Perubahan'.");
+                  }}
                   onError={(msg) => notify("err", msg)}
                 />
               </div>
             </div>
 
             <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 space-y-4">
-              <h2 className="font-bold text-sm text-[#e07a9c]">GitHub, Kontak & Sosial Media</h2>
+              <h2 className="font-bold text-sm text-[var(--color-primary-text)]">GitHub, Kontak & Sosial Media</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Field
                   label="Username GitHub (Heatmap & Stats)"
@@ -678,11 +684,11 @@ export function AdminDashboardClient({
                     features_id: [],
                     metrics: [],
                     links: {},
-                    accent_color: "#d4547e",
+                    accent_color: "#801515",
                     featured: true,
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white hover:bg-[#750000]"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Proyek
@@ -690,7 +696,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingProject && (
-              <div className="rounded-3xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 sm:p-6 space-y-4">
+              <div className="rounded-3xl border border-[#801515]/40 bg-[var(--color-card)] p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between">
                   <h2 className="font-bold text-base">
                     {editingProject.id ? `Edit: ${editingProject.title}` : "Proyek Baru"}
@@ -899,7 +905,7 @@ export function AdminDashboardClient({
                       onChange={(e) =>
                         setEditingProject({ ...editingProject, featured: e.target.checked })
                       }
-                      className="accent-[#d4547e]"
+                      className="accent-[#801515]"
                     />
                     Tampilkan di Featured Projects (Halaman Depan)
                   </label>
@@ -910,7 +916,7 @@ export function AdminDashboardClient({
                       const { id, ...payload } = editingProject;
                       saveResource("projects", payload, id, () => setEditingProject(null));
                     }}
-                    className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62]"
+                    className="px-5 py-2.5 rounded-full text-xs font-semibold bg-[#550000] text-white hover:bg-[#750000]"
                   >
                     Simpan Proyek
                   </button>
@@ -932,7 +938,7 @@ export function AdminDashboardClient({
                       />
                       <h3 className="font-bold text-sm truncate">{proj.title}</h3>
                       {proj.featured && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#d4547e]/15 text-[#e07a9c]">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-[#550000]/15 text-[var(--color-primary-text)]">
                           Featured
                         </span>
                       )}
@@ -945,7 +951,7 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => setEditingProject(proj)}
-                      className="px-3 py-1.5 rounded-xl text-xs border border-[var(--color-border)] hover:border-[#d4547e]"
+                      className="px-3 py-1.5 rounded-xl text-xs border border-[var(--color-border)] hover:border-[#801515]"
                     >
                       Edit
                     </button>
@@ -983,10 +989,10 @@ export function AdminDashboardClient({
                     description_en: "",
                     description_id: "",
                     icon: "code",
-                    color: "#d4547e",
+                    color: "#801515",
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Pengalaman
@@ -994,7 +1000,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingExp && (
-              <div className="rounded-2xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#801515]/40 bg-[var(--color-card)] p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Field
                     label="Periode"
@@ -1082,7 +1088,7 @@ export function AdminDashboardClient({
                       const { id, ...payload } = editingExp;
                       saveResource("experiences", payload, id, () => setEditingExp(null));
                     }}
-                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
                   >
                     Simpan
                   </button>
@@ -1139,10 +1145,10 @@ export function AdminDashboardClient({
                     name: "",
                     category: "Frontend",
                     icon_key: "code",
-                    color: "#d4547e",
+                    color: "#801515",
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Skill
@@ -1150,7 +1156,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingSkill && (
-              <div className="rounded-2xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#801515]/40 bg-[var(--color-card)] p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-4">
                   <Field
                     label="Nama Skill"
@@ -1195,7 +1201,7 @@ export function AdminDashboardClient({
                       const { id, ...payload } = editingSkill;
                       saveResource("skills", payload, id, () => setEditingSkill(null));
                     }}
-                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
                   >
                     Simpan
                   </button>
@@ -1265,7 +1271,7 @@ export function AdminDashboardClient({
                     has_particles: false,
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Pencapaian
@@ -1273,7 +1279,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingAch && (
-              <div className="rounded-2xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#801515]/40 bg-[var(--color-card)] p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Field
                     label="Judul (EN)"
@@ -1314,7 +1320,7 @@ export function AdminDashboardClient({
                       onChange={(e) =>
                         setEditingAch({ ...editingAch, has_particles: e.target.checked })
                       }
-                      className="accent-[#d4547e]"
+                      className="accent-[#801515]"
                     />
                     Aktifkan Partikel Mengambang
                   </label>
@@ -1332,7 +1338,7 @@ export function AdminDashboardClient({
                         const { id, ...payload } = editingAch;
                         saveResource("achievements", payload, id, () => setEditingAch(null));
                       }}
-                      className="px-5 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                      className="px-5 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
                     >
                       Simpan
                     </button>
@@ -1400,7 +1406,7 @@ export function AdminDashboardClient({
                     reading_minutes: 4,
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
               >
                 <Plus className="w-4 h-4" />
                 Tulis Artikel
@@ -1408,7 +1414,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingBlog && (
-              <div className="rounded-2xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#801515]/40 bg-[var(--color-card)] p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Field
                     label="Judul (EN)"
@@ -1475,7 +1481,7 @@ export function AdminDashboardClient({
                         onChange={(e) =>
                           setEditingBlog({ ...editingBlog, published: e.target.checked })
                         }
-                        className="accent-[#d4547e]"
+                        className="accent-[#801515]"
                       />
                       Publish
                     </label>
@@ -1486,7 +1492,7 @@ export function AdminDashboardClient({
                         onChange={(e) =>
                           setEditingBlog({ ...editingBlog, featured: e.target.checked })
                         }
-                        className="accent-[#d4547e]"
+                        className="accent-[#801515]"
                       />
                       Featured
                     </label>
@@ -1505,7 +1511,7 @@ export function AdminDashboardClient({
                         const { id, ...payload } = editingBlog;
                         saveResource("blog_posts", payload, id, () => setEditingBlog(null));
                       }}
-                      className="px-5 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                      className="px-5 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
                     >
                       Simpan Artikel
                     </button>
@@ -1568,7 +1574,7 @@ export function AdminDashboardClient({
                     rotation: -5,
                   })
                 }
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
               >
                 <Plus className="w-4 h-4" />
                 Tambah Stiker
@@ -1576,7 +1582,7 @@ export function AdminDashboardClient({
             </div>
 
             {editingSticker && (
-              <div className="rounded-2xl border border-[#d4547e]/40 bg-[var(--color-card)] p-5 space-y-4">
+              <div className="rounded-2xl border border-[#801515]/40 bg-[var(--color-card)] p-5 space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <Field
                     label="Label"
@@ -1665,7 +1671,7 @@ export function AdminDashboardClient({
                       const { id, ...payload } = editingSticker;
                       saveResource("stickers", payload, id, () => setEditingSticker(null));
                     }}
-                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white"
+                    className="px-5 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white"
                   >
                     Simpan
                   </button>
@@ -1763,7 +1769,7 @@ export function AdminDashboardClient({
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <span className="font-bold text-sm">{m.name}</span>{" "}
-                        <span className="text-xs text-[#e07a9c]">({m.email})</span>
+                        <span className="text-xs text-[var(--color-primary-text)]">({m.email})</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] border border-[var(--color-border)]">

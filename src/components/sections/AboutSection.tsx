@@ -11,6 +11,17 @@ import { AnalogClock } from "@/components/sections/AnalogClock";
 
 gsap.registerPlugin(ScrollTrigger);
 
+function normalizeCvHref(raw: string | undefined, locale: Locale): string {
+  const trimmed = (raw || "").trim();
+  if (!trimmed || trimmed === "/cv.pdf") {
+    return `/${locale}/resume`;
+  }
+  if (trimmed.startsWith("/") || trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+    return trimmed;
+  }
+  return `https://${trimmed}`;
+}
+
 export function AboutSection({
   locale,
   settings,
@@ -55,106 +66,108 @@ export function AboutSection({
   const availAccent =
     locale === "id" ? settings.available_heading_accent_id : settings.available_heading_accent_en;
   const quoteText = locale === "id" ? settings.quote_text_id : settings.quote_text_en;
+  const cvHref = normalizeCvHref(settings.cv_url, locale);
 
   return (
-    <section id="about" ref={sectionRef} className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="about" ref={sectionRef} className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
       <div className="mb-10 sm:mb-12">
-        <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
+        <h2 className="text-3xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.about}
         </h2>
       </div>
 
-      {/* Row 1: Full-width Bio Card (matching awrs.me) */}
-      <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8 shadow-sm hover:shadow-md transition-shadow">
-        <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-          <div className="w-12 h-12 rounded-full border-2 border-[#d4547e] bg-[#d4547e]/10 flex items-center justify-center font-bold text-sm text-[#d4547e] shadow-[0_0_20px_rgba(212,84,126,0.2)] shrink-0">
-            {settings.brand_monogram}
+      {/* Row 1: 3-Column Bento matching reference screenshot (Bio | Globe | Education) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        {/* Col 1: Bio Card */}
+        <div className="about-card spotlight-card rounded-3xl border border-[#801515]/45 bg-[var(--color-card)] p-6 sm:p-7 flex flex-col justify-between shadow-sm">
+          <div className="flex items-start gap-4">
+            <div className="w-16 h-16 rounded-full border-2 border-[#801515] bg-[#550000]/12 flex items-center justify-center font-extrabold text-xl text-[var(--color-primary-text)] shrink-0">
+              {settings.brand_monogram}
+            </div>
+            <div className="min-w-0">
+              <h3 className="text-xl font-black text-[var(--color-primary-text)] leading-tight">
+                {settings.about_full_name}
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--color-text-secondary)] mt-1">
+                {role}
+              </p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-lg sm:text-xl font-bold text-[var(--color-text)]">
-              {settings.about_full_name}
-            </h3>
-            <p className="text-xs sm:text-sm font-medium text-[#d4547e]">{role}</p>
-          </div>
+          <p className="mt-6 text-sm sm:text-[15px] text-[var(--color-text-secondary)] leading-relaxed">
+            {bio}
+          </p>
         </div>
-        <p className="mt-5 text-sm sm:text-base text-[var(--color-text-secondary)] leading-relaxed max-w-3xl">
-          {bio}
-        </p>
-      </div>
 
-      {/* Row 2: 2-Column Bento (Globe peeking from bottom + Education) */}
-      <div className="mt-4 sm:mt-5 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
-        {/* Globe Card */}
-        <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] px-6 pt-6 pb-0 flex flex-col justify-between overflow-hidden min-h-[250px] shadow-sm">
+        {/* Col 2: Big 3D Cobe Globe Card */}
+        <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] px-6 pt-6 pb-0 flex flex-col justify-between overflow-hidden min-h-[310px] shadow-sm">
           <div>
-            <p className="text-[11px] font-semibold tracking-widest text-[#d4547e] uppercase">
+            <p className="text-[11px] font-semibold tracking-widest text-[var(--color-text-tertiary)] uppercase">
               {globeTitle}
             </p>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{globeSub}</p>
+            <p className="mt-1.5 text-base font-bold text-[var(--color-text)]">{globeSub}</p>
           </div>
-          <div className="-mb-16 sm:-mb-20 mt-2 flex items-center justify-center">
+          <div className="-mb-12 mt-3 flex items-center justify-center">
             <CobeGlobe lat={settings.globe_lat} lng={settings.globe_lng} />
           </div>
         </div>
 
-        {/* Education Card */}
-        <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-7 flex flex-col justify-between min-h-[250px] shadow-sm">
-          <div>
-            <div className="inline-flex items-center gap-2 text-[11px] font-semibold tracking-widest text-[var(--color-text-tertiary)] uppercase">
-              <GraduationCap className="w-4 h-4 text-[#d4547e]" />
-              {t.education}
-            </div>
-            <h3 className="mt-4 text-lg sm:text-xl font-bold text-[var(--color-text)]">
-              {settings.edu_school}
-            </h3>
-            <p className="mt-1 text-sm text-[var(--color-text-secondary)]">{eduDegree}</p>
+        {/* Col 3: Education Card */}
+        <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-7 flex flex-col justify-between min-h-[310px] shadow-sm">
+          <div className="flex items-center gap-2.5 text-xs font-semibold tracking-widest text-[var(--color-text-tertiary)] uppercase">
+            <span className="w-8 h-8 rounded-xl bg-[#550000]/15 text-[var(--color-primary-text)] flex items-center justify-center">
+              <GraduationCap className="w-4 h-4" />
+            </span>
+            {t.education}
           </div>
 
-          <div className="mt-6 flex items-center justify-between gap-2 pt-4 border-t border-[var(--color-border)]">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-              {eduBadge}
-            </span>
-            <span className="text-xs font-mono text-[var(--color-text-tertiary)]">
+          <div className="mt-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)]/80 p-4 space-y-1.5">
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="text-sm sm:text-base font-bold text-[var(--color-text)] leading-snug">
+                {settings.edu_school}
+              </h3>
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 shrink-0">
+                {eduBadge}
+              </span>
+            </div>
+            <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">{eduDegree}</p>
+            <p className="text-xs font-mono text-[var(--color-text-tertiary)] pt-1">
               {settings.edu_period}
-            </span>
+            </p>
           </div>
         </div>
       </div>
 
-      {/* Row 3: Iconic Emerald Green Available Card + Overlapping Analog Clock + Quote Card */}
-      <div className="mt-4 sm:mt-5">
-        <div className="about-card rounded-3xl bg-gradient-to-br from-[#10b981] via-[#059669] to-[#047857] text-white p-6 sm:p-8 pb-20 sm:pb-24 relative overflow-hidden shadow-[0_16px_48px_rgba(16,185,129,0.22)]">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-16 -right-16 w-56 h-56 rounded-full bg-white/15 blur-3xl"
-          />
-          <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div>
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-semibold tracking-wider bg-white/20 backdrop-blur text-white border border-white/25">
-                <span
-                  className={`w-2 h-2 rounded-full ${
-                    settings.available_for_work ? "bg-white animate-pulse" : "bg-white/50"
-                  }`}
-                />
-                {availBadge}
-              </span>
-              <p className="mt-5 text-[11px] font-semibold tracking-widest text-emerald-100 uppercase">
-                {availEyebrow}
-              </p>
-              <h3 className="mt-1 text-2xl sm:text-4xl font-black tracking-tight text-white">
-                {availPrefix}{" "}
-                <span className="font-display-serif italic font-semibold text-emerald-100">
-                  {availAccent}
-                </span>
-              </h3>
-            </div>
+      {/* Row 2: 2 Side-by-Side Cards Straddling the Huge Overlapping Clock (matching screenshot!) */}
+      <div className="relative mt-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+        {/* Left Card: Available for Work (clean light emerald border + tint, lg:pr-32 for clock clearance) */}
+        <div className="about-card spotlight-card lg:col-span-6 rounded-3xl border border-emerald-500/35 bg-gradient-to-r from-emerald-500/10 via-[var(--color-card)] to-[var(--color-card)] p-6 sm:p-8 lg:pr-36 flex flex-col justify-between shadow-sm">
+          <div>
+            <span className="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest text-emerald-600 dark:text-emerald-400 uppercase">
+              <span
+                className={`w-2 h-2 rounded-full ${
+                  settings.available_for_work ? "bg-emerald-500 animate-pulse" : "bg-zinc-400"
+                }`}
+              />
+              {availBadge}
+            </span>
 
+            <p className="mt-4 text-lg sm:text-2xl font-black tracking-tight text-[var(--color-text)]">
+              {availEyebrow}
+            </p>
+            <h3 className="text-xl sm:text-2xl font-black tracking-tight text-[var(--color-primary-text)] leading-tight">
+              {availPrefix}
+            </h3>
+            <p className="font-display-serif italic text-xl sm:text-2xl font-semibold text-[var(--color-text)]">
+              {availAccent}
+            </p>
+          </div>
+
+          <div className="mt-6">
             <a
-              href={settings.cv_url || "/cv.pdf"}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-white text-emerald-800 hover:bg-emerald-50 shadow-lg transition-transform hover:scale-105 self-start sm:self-center shrink-0"
+              href={cvHref}
+              target={cvHref.startsWith("http") ? "_blank" : undefined}
+              rel={cvHref.startsWith("http") ? "noreferrer" : undefined}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/20 transition-colors"
             >
               <Download className="w-3.5 h-3.5" />
               {t.resume}
@@ -162,27 +175,32 @@ export function AboutSection({
           </div>
         </div>
 
-        {/* Overlapping Centerpiece Live Analog Clock */}
-        <div className="about-card relative z-20 -my-14 sm:-my-16 flex justify-center pointer-events-none">
+        {/* Mobile/Tablet Clock Slot */}
+        <div className="about-card lg:hidden flex items-center justify-center py-2">
+          <AnalogClock />
+        </div>
+
+        {/* Desktop Huge Overlapping Centerpiece Clock */}
+        <div className="hidden lg:flex absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none">
           <div className="pointer-events-auto">
             <AnalogClock />
           </div>
         </div>
 
-        {/* Quote Card */}
-        <div className="about-card spotlight-card rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] px-6 sm:px-8 pt-20 sm:pt-24 pb-7 flex flex-col items-center text-center shadow-sm">
-          <Quote className="w-6 h-6 text-[#d4547e]/60 mb-2" />
-          <p className="font-display-serif italic text-xl sm:text-2xl text-[var(--color-text)]">
+        {/* Right Card: Quote Card (lg:pl-36 so clock sits cleanly between both cards) */}
+        <div className="about-card spotlight-card lg:col-span-6 rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 sm:p-8 lg:pl-36 flex flex-col justify-center relative shadow-sm">
+          <Quote className="w-8 h-8 text-[#801515]/25 absolute top-5 right-6" />
+          <p className="font-display-serif italic text-xl sm:text-2xl font-semibold text-[var(--color-primary-text)]">
             “{quoteText}”
           </p>
-          <p className="mt-2 text-[11px] font-bold tracking-[0.22em] text-[var(--color-text-tertiary)] uppercase">
+          <p className="mt-3 text-xs font-bold tracking-[0.2em] text-[var(--color-text-tertiary)] uppercase">
             — {settings.quote_author}
           </p>
         </div>
       </div>
 
-      {/* Row 4: 2x2 KPI Stats Container (matching screenshot) */}
-      <div className="mt-4 sm:mt-5 grid grid-cols-2 gap-3 sm:gap-4">
+      {/* Row 3: 4-Column KPI Row */}
+      <div className="mt-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
         {settings.kpis.map((kpi, idx) => {
           const label = locale === "id" ? kpi.label_id : kpi.label_en;
           return (
@@ -197,7 +215,7 @@ export function AboutSection({
                   background: `radial-gradient(circle at center, ${kpi.color}, transparent 70%)`,
                 }}
               />
-              <div className="relative w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+              <div className="relative w-20 h-20 sm:w-24 sm:h-24 flex items-center justify-center">
                 <svg
                   viewBox="0 0 100 100"
                   className="absolute inset-0 w-full h-full animate-orbit-slow"
@@ -215,13 +233,13 @@ export function AboutSection({
                   />
                 </svg>
                 <span
-                  className="text-xl sm:text-2xl font-black tracking-tight"
+                  className="text-2xl sm:text-3xl font-black tracking-tight"
                   style={{ color: kpi.color }}
                 >
                   {kpi.value}
                 </span>
               </div>
-              <p className="mt-2.5 text-xs sm:text-sm font-medium text-[var(--color-text-secondary)]">
+              <p className="mt-3 text-xs sm:text-sm font-medium text-[var(--color-text-secondary)]">
                 {label}
               </p>
             </div>

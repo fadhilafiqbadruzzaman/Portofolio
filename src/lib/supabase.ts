@@ -9,13 +9,20 @@ export function isSupabaseConfigured(): boolean {
 }
 
 export function isSupabaseAdminConfigured(): boolean {
-  return Boolean(supabaseUrl && (supabaseServiceKey || supabaseAnonKey));
+  return Boolean(supabaseUrl && supabaseServiceKey);
 }
+
+// On Node 20 without global WebSocket, provide a no-op transport so REST/Storage clients initialize cleanly
+const safeRealtimeTransport =
+  typeof WebSocket !== "undefined"
+    ? WebSocket
+    : (class NoopWebSocket {} as unknown as typeof WebSocket);
 
 export function getPublicSupabase(): SupabaseClient | null {
   if (!isSupabaseConfigured()) return null;
   return createClient(supabaseUrl, supabaseAnonKey, {
     auth: { persistSession: false },
+    realtime: { transport: safeRealtimeTransport },
   });
 }
 
@@ -25,5 +32,6 @@ export function getAdminSupabase(): SupabaseClient | null {
   if (!key) return null;
   return createClient(supabaseUrl, key, {
     auth: { persistSession: false, autoRefreshToken: false },
+    realtime: { transport: safeRealtimeTransport },
   });
 }

@@ -5,7 +5,7 @@ import { Eraser, Paintbrush, Plus, RotateCcw, X } from "lucide-react";
 import { BoardPin, Locale } from "@/types/portfolio";
 import { UI_COPY } from "@/lib/i18n";
 
-const BRUSH_COLORS = ["#d4547e", "#f0adc3", "#3b82f6", "#10b981", "#f59e0b", "#ffffff"];
+const BRUSH_COLORS = ["#550000", "#c83e3e", "#3b82f6", "#10b981", "#f59e0b", "#ffffff"];
 
 export function WallClient({
   locale,
@@ -22,7 +22,7 @@ export function WallClient({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [drawing, setDrawing] = useState(false);
-  const [brushColor, setBrushColor] = useState("#d4547e");
+  const [brushColor, setBrushColor] = useState("#550000");
   const [brushSize, setBrushSize] = useState(4);
   const [hasStroke, setHasStroke] = useState(false);
   const [history, setHistory] = useState<ImageData[]>([]);
@@ -136,12 +136,12 @@ export function WallClient({
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.25em] text-[#d4547e] uppercase">
+          <p className="text-xs font-semibold tracking-[0.25em] text-[var(--color-primary-text)] uppercase">
             {t.eyebrow}
           </p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-[var(--color-text)]">
             {t.titlePrefix}{" "}
-            <span className="font-display-serif italic font-semibold text-[#e07a9c]">
+            <span className="font-display-serif italic font-semibold text-[var(--color-primary-text)]">
               {t.titleAccent}
             </span>
           </h1>
@@ -153,7 +153,7 @@ export function WallClient({
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] shadow-[0_0_20px_rgba(212,84,126,0.4)] transition-all self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-[#550000] text-white hover:bg-[#750000] shadow-[0_0_20px_rgba(85,0,0,0.45)] transition-all self-start sm:self-auto"
         >
           <Plus className="w-4 h-4" />
           {t.pinSomething}
@@ -171,7 +171,7 @@ export function WallClient({
         {pins.map((pin) => (
           <div
             key={pin.id}
-            className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 flex flex-col justify-between hover:border-[#d4547e]/50 transition-colors"
+            className="rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 flex flex-col justify-between hover:border-[#801515]/50 transition-colors"
           >
             <div className="h-44 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-secondary)] bg-dot-grid flex items-center justify-center overflow-hidden p-3">
               {pin.drawing_url ? (
@@ -194,7 +194,7 @@ export function WallClient({
               <div className="flex items-center gap-2.5 min-w-0">
                 <div
                   className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-white shrink-0"
-                  style={{ backgroundColor: pin.color || "#d4547e" }}
+                  style={{ backgroundColor: pin.color || "#550000" }}
                 >
                   {pin.author_name.slice(0, 2).toUpperCase()}
                 </div>
@@ -269,12 +269,12 @@ export function WallClient({
                       max={12}
                       value={brushSize}
                       onChange={(e) => setBrushSize(Number(e.target.value))}
-                      className="w-16 accent-[#d4547e]"
+                      className="w-16 accent-[#801515]"
                     />
                     <button
                       type="button"
                       onClick={undoCanvas}
-                      className="p-1.5 rounded-lg border border-[var(--color-border)] text-xs hover:border-[#d4547e]"
+                      className="p-1.5 rounded-lg border border-[var(--color-border)] text-xs hover:border-[#801515]"
                       title={t.undo}
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
@@ -282,7 +282,7 @@ export function WallClient({
                     <button
                       type="button"
                       onClick={clearCanvas}
-                      className="p-1.5 rounded-lg border border-[var(--color-border)] text-xs hover:border-[#d4547e]"
+                      className="p-1.5 rounded-lg border border-[var(--color-border)] text-xs hover:border-[#801515]"
                       title={t.clear}
                     >
                       <Eraser className="w-3.5 h-3.5" />
@@ -308,13 +308,13 @@ export function WallClient({
                   value={authorName}
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder={t.yourName}
-                  className="px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+                  className="px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
                 />
                 <input
                   value={authorHandle}
                   onChange={(e) => setAuthorHandle(e.target.value)}
                   placeholder={t.yourHandle}
-                  className="px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+                  className="px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
                 />
               </div>
 
@@ -322,7 +322,7 @@ export function WallClient({
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
                 placeholder={t.notePlaceholder}
-                className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+                className="w-full px-3.5 py-2.5 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
               />
 
               {errorMsg && <p className="text-xs text-rose-400">{errorMsg}</p>}
@@ -330,7 +330,7 @@ export function WallClient({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 rounded-full text-sm font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] disabled:opacity-60 transition-colors"
+                className="w-full py-3 rounded-full text-sm font-semibold bg-[#550000] text-white hover:bg-[#750000] disabled:opacity-60 transition-colors"
               >
                 {submitting ? t.submitting : t.submitPin}
               </button>

@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import {
   DEFAULT_ACHIEVEMENTS,
@@ -9,6 +9,7 @@ import {
   DEFAULT_SKILLS,
   DEFAULT_STICKERS,
 } from "@/lib/default-data";
+import { verifySameOrigin } from "@/lib/security";
 import { getAdminSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
 function stripLocalIds<T extends { id?: string }>(items: T[]): Omit<T, "id">[] {
@@ -19,7 +20,10 @@ function stripLocalIds<T extends { id?: string }>(items: T[]): Omit<T, "id">[] {
   });
 }
 
-export async function POST() {
+export async function POST(req: NextRequest) {
+  if (!verifySameOrigin(req)) {
+    return NextResponse.json({ error: "Forbidden origin." }, { status: 403 });
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
@@ -59,7 +63,8 @@ export async function POST() {
       if (!count || count === 0) {
         const { error } = await supabase.from(t.name).insert(t.rows);
         if (error) {
-          return NextResponse.json({ error: `${t.name}: ${error.message}` }, { status: 500 });
+          console.error(`[admin/seed POST ${t.name}]`, error.message);
+          return NextResponse.json({ error: `Gagal seed tabel ${t.name}.` }, { status: 500 });
         }
       }
     }

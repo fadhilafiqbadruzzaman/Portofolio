@@ -26,7 +26,7 @@ export default async function BlogDetailPage({
     <article className="max-w-3xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-24">
       <Link
         href={`/${locale}/blog`}
-        className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[#e07a9c] transition-colors mb-8"
+        className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)] transition-colors mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
         {t.backToBlog}
@@ -53,7 +53,7 @@ export default async function BlogDetailPage({
         {post.tags.map((tag) => (
           <span
             key={tag}
-            className="px-3 py-1 rounded-full text-xs border border-[var(--color-border)] text-[#e07a9c]"
+            className="px-3 py-1 rounded-full text-xs border border-[var(--color-border)] text-[var(--color-primary-text)]"
           >
             #{tag}
           </span>

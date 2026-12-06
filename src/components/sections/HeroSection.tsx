@@ -90,7 +90,7 @@ export function HeroSection({
         >
           <defs>
             <radialGradient id="beams-radial" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stopColor="#d4547e" stopOpacity="0.6" />
+              <stop offset="0%" stopColor="#801515" stopOpacity="0.65" />
               <stop offset="55%" stopColor="var(--beams-line-color)" stopOpacity="0.22" />
               <stop offset="100%" stopColor="transparent" stopOpacity="0" />
             </radialGradient>
@@ -104,9 +104,9 @@ export function HeroSection({
               />
               <path
                 d={`M ${-360 + offset} -600 Q ${220 + offset * 0.4} 80 ${860 + offset} 820`}
-                stroke="#d4547e"
+                stroke="#801515"
                 strokeWidth="1.6"
-                strokeOpacity="0.55"
+                strokeOpacity="0.6"
                 className="animate-beam"
                 style={{ animationDelay: `${i * 0.9}s` }}
               />
@@ -117,16 +117,16 @@ export function HeroSection({
         {/* Mouse-reactive Radial Ambient Glow */}
         <div
           ref={orbRef}
-          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[640px] h-[340px] sm:h-[440px] rounded-full bg-[#d4547e]/14 blur-[120px] will-change-transform"
+          className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[340px] sm:w-[640px] h-[340px] sm:h-[440px] rounded-full bg-[#550000]/22 blur-[120px] will-change-transform"
         />
 
         {/* Floating accent dots */}
         <span
-          className="absolute top-[24%] left-[18%] w-2 h-2 rounded-full bg-[#d4547e]/50"
+          className="absolute top-[24%] left-[18%] w-2 h-2 rounded-full bg-[#801515]/60"
           style={{ animation: "float-dot 5s ease-in-out infinite" }}
         />
         <span
-          className="absolute top-[36%] right-[20%] w-2 h-2 rounded-full bg-[#f0adc3]/60"
+          className="absolute top-[36%] right-[20%] w-2 h-2 rounded-full bg-[#c83e3e]/60"
           style={{ animation: "float-dot 6.5s ease-in-out infinite 1s" }}
         />
         <span
@@ -141,9 +141,9 @@ export function HeroSection({
           {eyebrow}
         </p>
 
-        <div className="hero-stagger my-4 w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#d4547e] to-transparent shadow-[0_0_12px_#d4547e]" />
+        <div className="hero-stagger my-4 w-16 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#801515] to-transparent shadow-[0_0_12px_#801515]" />
 
-        <h1 className="hero-stagger text-[clamp(3rem,11.5vw,7.5rem)] font-black leading-[0.95] tracking-tighter hero-gradient-text select-none break-words max-w-full">
+        <h1 className="hero-stagger text-[clamp(3.5rem,13vw,9rem)] font-black leading-[0.95] tracking-tighter hero-gradient-text select-none break-words max-w-full">
           {settings.hero_name}
         </h1>
 
@@ -154,8 +154,8 @@ export function HeroSection({
 
       {/* Two Crossed Infinite-Scrolling Marquee Ribbons */}
       <div className="relative z-10 mt-10 sm:mt-14 w-full overflow-hidden py-6 select-none">
-        {/* Ribbon 1: Pink/Crimson Gradient */}
-        <div className="relative -rotate-2 scale-[1.03] bg-gradient-to-r from-[#b83260] via-[#d4547e] to-[#b83260] text-white py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(212,84,126,0.28)] border-y border-white/20">
+        {/* Ribbon 1: Maroon Gradient */}
+        <div className="relative -rotate-2 scale-[1.03] bg-gradient-to-r from-[#380000] via-[#550000] to-[#380000] text-white py-2.5 sm:py-3 shadow-[0_8px_30px_rgba(85,0,0,0.45)] border-y border-white/20">
           <div className="animate-marquee text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase">
             {renderMarqueeTrack(topItems, "t1")}
             {renderMarqueeTrack(topItems, "t2")}

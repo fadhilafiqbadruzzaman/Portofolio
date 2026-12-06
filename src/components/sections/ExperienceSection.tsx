@@ -78,7 +78,7 @@ export function ExperienceSection({
     <section
       id="experience"
       ref={sectionRef}
-      className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24"
+      className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24"
     >
       <div className="mb-12 sm:mb-16">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
@@ -93,14 +93,14 @@ export function ExperienceSection({
           className="absolute top-0 bottom-0 left-[17px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-[var(--color-border)]/70"
         />
 
-        {/* Scroll-drawn glowing pink progress line + leading glowing tip dot */}
+        {/* Scroll-drawn glowing maroon progress line + leading glowing tip dot */}
         <div
           ref={progressBarRef}
           aria-hidden="true"
-          className="exp-progress-line absolute top-0 left-[17px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-gradient-to-b from-[#d4547e]/35 via-[#d4547e] to-[#f0adc3]"
+          className="exp-progress-line absolute top-0 left-[17px] md:left-1/2 md:-translate-x-1/2 w-[2px] bg-gradient-to-b from-[#550000]/40 via-[#801515] to-[#c83e3e]"
           style={{ height: "0%" }}
         >
-          <span className="exp-tip-dot absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 rounded-full bg-[#d4547e] shadow-[0_0_16px_4px_rgba(212,84,126,0.75)] ring-4 ring-[#d4547e]/20" />
+          <span className="exp-tip-dot absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 w-3 h-3 rounded-full bg-[#801515] shadow-[0_0_16px_4px_rgba(128,21,21,0.75)] ring-4 ring-[#801515]/25" />
         </div>
 
         <div className="space-y-10 md:space-y-14">
@@ -126,7 +126,7 @@ export function ExperienceSection({
 
                 {/* Alternating Card */}
                 <div
-                  className={`spotlight-card rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-6 shadow-sm hover:border-[#d4547e]/40 transition-colors ${
+                  className={`spotlight-card rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-5 sm:p-6 shadow-sm hover:border-[#801515]/50 transition-colors ${
                     isLeft ? "md:col-start-1 md:text-right" : "md:col-start-2"
                   }`}
                 >
@@ -139,7 +139,7 @@ export function ExperienceSection({
                   <h3 className="text-base sm:text-lg font-bold text-[var(--color-text)]">
                     {role}
                   </h3>
-                  <p className="text-xs sm:text-sm font-medium text-[#d4547e] mt-0.5">
+                  <p className="text-xs sm:text-sm font-medium text-[var(--color-primary-text)] mt-0.5">
                     {exp.company}
                     {exp.location ? ` · ${exp.location}` : ""}
                   </p>

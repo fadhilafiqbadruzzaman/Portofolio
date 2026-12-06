@@ -24,7 +24,7 @@ create table if not exists public.experiences (
   description_en text not null default '',
   description_id text not null default '',
   icon text not null default 'code',
-  color text not null default '#d4547e',
+  color text not null default '#550000',
   created_at timestamptz not null default now()
 );
 
@@ -35,7 +35,7 @@ create table if not exists public.skills (
   name text not null,
   category text not null default 'General',
   icon_key text not null default 'code',
-  color text not null default '#d4547e',
+  color text not null default '#550000',
   created_at timestamptz not null default now()
 );
 
@@ -59,7 +59,7 @@ create table if not exists public.projects (
   features_id jsonb not null default '[]'::jsonb,
   metrics jsonb not null default '[]'::jsonb,
   links jsonb not null default '{}'::jsonb,
-  accent_color text not null default '#d4547e',
+  accent_color text not null default '#550000',
   featured boolean not null default true,
   created_at timestamptz not null default now()
 );
@@ -121,7 +121,7 @@ create table if not exists public.board_pins (
   avatar_url text not null default '',
   drawing_url text not null,
   note text not null default '',
-  color text not null default '#d4547e',
+  color text not null default '#550000',
   created_at timestamptz not null default now()
 );
 
@@ -151,17 +151,27 @@ alter table public.board_pins enable row level security;
 alter table public.contact_messages enable row level security;
 
 -- Public Read Policies
+drop policy if exists "Public read site_settings" on public.site_settings;
 create policy "Public read site_settings" on public.site_settings for select using (true);
+drop policy if exists "Public read experiences" on public.experiences;
 create policy "Public read experiences" on public.experiences for select using (true);
+drop policy if exists "Public read skills" on public.skills;
 create policy "Public read skills" on public.skills for select using (true);
+drop policy if exists "Public read projects" on public.projects;
 create policy "Public read projects" on public.projects for select using (true);
+drop policy if exists "Public read achievements" on public.achievements;
 create policy "Public read achievements" on public.achievements for select using (true);
+drop policy if exists "Public read stickers" on public.stickers;
 create policy "Public read stickers" on public.stickers for select using (true);
+drop policy if exists "Public read published blog_posts" on public.blog_posts;
 create policy "Public read published blog_posts" on public.blog_posts for select using (published = true);
+drop policy if exists "Public read board_pins" on public.board_pins;
 create policy "Public read board_pins" on public.board_pins for select using (true);
 
 -- Public Insert Policies for interactive visitor features (The Wall & Contact)
+drop policy if exists "Public insert board_pins" on public.board_pins;
 create policy "Public insert board_pins" on public.board_pins for insert with check (true);
+drop policy if exists "Public insert contact_messages" on public.contact_messages;
 create policy "Public insert contact_messages" on public.contact_messages for insert with check (true);
 
 -- Note: Admin mutations use SUPABASE_SERVICE_ROLE_KEY on Next.js server routes
@@ -179,11 +189,14 @@ values ('drawings', 'drawings', true)
 on conflict (id) do nothing;
 
 -- Public read access for storage buckets
+drop policy if exists "Public read portfolio-assets" on storage.objects;
 create policy "Public read portfolio-assets" on storage.objects
   for select using (bucket_id = 'portfolio-assets');
 
+drop policy if exists "Public read drawings" on storage.objects;
 create policy "Public read drawings" on storage.objects
   for select using (bucket_id = 'drawings');
 
+drop policy if exists "Public upload drawings" on storage.objects;
 create policy "Public upload drawings" on storage.objects
   for insert with check (bucket_id = 'drawings');

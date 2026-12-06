@@ -86,7 +86,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   quote_author: "STEVE JOBS",
 
   kpis: [
-    { value: "17+", label_en: "GitHub Repositories", label_id: "Repositori GitHub", color: "#d4547e" },
+    { value: "17+", label_en: "GitHub Repositories", label_id: "Repositori GitHub", color: "#9e1b1b" },
     { value: "5+", label_en: "End-to-End Projects", label_id: "Proyek End-to-End", color: "#3b82f6" },
     { value: "1st", label_en: "Project Festival Winner", label_id: "Juara 1 Project Festival", color: "#10b981" },
     { value: "6+", label_en: "Core Languages", label_id: "Bahasa Pemrograman", color: "#f59e0b" },
@@ -131,7 +131,7 @@ export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
     description_id:
       "Mahasiswa S1 Teknik Informatika semester 5 dengan pengalaman mengerjakan berbagai proyek website, aplikasi mobile Android, manajemen database, dan IoT dalam kegiatan akademik.",
     icon: "code",
-    color: "#d4547e",
+    color: "#9e1b1b",
   },
   {
     id: "exp-2",
@@ -274,7 +274,7 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     links: {
       github: "https://github.com/fadhilafiqbadruzzaman/motocare",
     },
-    accent_color: "#d4547e",
+    accent_color: "#9e1b1b",
     featured: true,
   },
   {
@@ -501,7 +501,7 @@ export const DEFAULT_ACHIEVEMENTS: AchievementItem[] = [
     description_en: "Multi-language projects across PHP, TypeScript, Python, Java, and C++.",
     description_id: "Proyek lintas bahasa mulai dari PHP, TypeScript, Python, Java, hingga C++.",
     icon: "award",
-    color: "#d4547e",
+    color: "#9e1b1b",
     has_particles: false,
   },
 ];
@@ -646,7 +646,7 @@ export const DEFAULT_BOARD_PINS: BoardPin[] = [
     avatar_url: "",
     drawing_url: "",
     note: "Halo! Silakan corat-coret & tinggalkan jejak di Visitor Wall ini.",
-    color: "#d4547e",
+    color: "#9e1b1b",
     created_at: "2026-04-01T08:00:00Z",
   },
   {

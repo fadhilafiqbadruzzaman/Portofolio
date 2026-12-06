@@ -116,7 +116,7 @@ function ProjectCard({
       onMouseMove={onMove}
       onMouseDown={onDown}
       onMouseUp={onUp}
-      className="project-card spotlight-card group relative flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden transition-all duration-300 hover:border-[#d4547e]/60 shadow-sm hover:shadow-xl w-[86vw] max-w-[360px] md:w-[440px] lg:w-[480px] shrink-0 h-[490px] sm:h-[520px] snap-center p-5 sm:p-6 md:cursor-none"
+      className="project-card spotlight-card group relative flex flex-col justify-between rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden transition-all duration-300 hover:border-[#801515]/65 shadow-sm hover:shadow-xl w-[86vw] max-w-[360px] md:w-[440px] lg:w-[480px] shrink-0 h-[490px] sm:h-[520px] snap-center p-5 sm:p-6 md:cursor-none"
     >
       <div>
         {/* Top Metadata Row matching reference image: 01 | CATEGORY | 2026 */}
@@ -159,7 +159,7 @@ function ProjectCard({
             </h3>
           </div>
 
-          <span className="w-8 h-8 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:border-[#d4547e] group-hover:text-[#d4547e] transition-colors shrink-0">
+          <span className="w-8 h-8 rounded-full border border-[var(--color-border)] flex items-center justify-center text-[var(--color-text-secondary)] group-hover:border-[#801515] group-hover:text-[var(--color-primary-text)] transition-colors shrink-0">
             <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </span>
         </div>
@@ -340,13 +340,13 @@ export function FeaturedProjectsSection({
         targetRef={cursorTargetRef}
       />
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 mb-8 sm:mb-10 flex items-end justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 mb-8 sm:mb-10 flex items-end justify-between gap-4">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.featuredProjects}
         </h2>
         <Link
           href={`/${locale}/projects`}
-          className="text-xs sm:text-sm font-medium text-[#d4547e] hover:underline inline-flex items-center gap-1 shrink-0"
+          className="text-xs sm:text-sm font-medium text-[var(--color-primary-text)] hover:underline inline-flex items-center gap-1 shrink-0"
         >
           {t.viewAllProjects}
           <ArrowRight className="w-3.5 h-3.5" />
@@ -370,9 +370,9 @@ export function FeaturedProjectsSection({
         ))}
         <Link
           href={`/${locale}/projects`}
-          className="w-[80vw] max-w-[320px] shrink-0 h-[490px] snap-center rounded-3xl border border-dashed border-[#d4547e]/50 bg-[var(--color-card)] p-6 flex flex-col items-center justify-center text-center gap-4"
+          className="w-[80vw] max-w-[320px] shrink-0 h-[490px] snap-center rounded-3xl border border-dashed border-[#801515]/55 bg-[var(--color-card)] p-6 flex flex-col items-center justify-center text-center gap-4"
         >
-          <div className="w-12 h-12 rounded-full bg-[#d4547e]/15 text-[#d4547e] flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-[#550000]/20 text-[var(--color-primary-text)] flex items-center justify-center">
             <Layers className="w-6 h-6" />
           </div>
           <h3 className="text-xl font-bold text-[var(--color-text)]">{t.viewAllProjects}</h3>
@@ -385,7 +385,7 @@ export function FeaturedProjectsSection({
         <div className="h-screen flex items-center">
           <div
             ref={trackRef}
-            className="flex items-center gap-6 pl-[max(1.5rem,calc((100vw-64rem)/2))] pr-24"
+            className="flex items-center gap-6 pl-[max(1.5rem,calc((100vw-72rem)/2))] pr-24"
           >
             {displayList.map((proj, idx) => (
               <ProjectCard
@@ -402,16 +402,16 @@ export function FeaturedProjectsSection({
             ))}
             <Link
               href={`/${locale}/projects`}
-              className="w-[340px] h-[520px] shrink-0 rounded-3xl border border-dashed border-[#d4547e]/50 bg-[var(--color-card)] hover:bg-[var(--color-card-hover)] p-8 flex flex-col items-center justify-center text-center gap-4 transition-colors group shadow-sm"
+              className="w-[340px] h-[520px] shrink-0 rounded-3xl border border-dashed border-[#801515]/55 bg-[var(--color-card)] hover:bg-[var(--color-card-hover)] p-8 flex flex-col items-center justify-center text-center gap-4 transition-colors group shadow-sm"
             >
-              <div className="w-14 h-14 rounded-full bg-[#d4547e]/15 text-[#d4547e] flex items-center justify-center group-hover:scale-110 transition-transform">
+              <div className="w-14 h-14 rounded-full bg-[#550000]/20 text-[var(--color-primary-text)] flex items-center justify-center group-hover:scale-110 transition-transform">
                 <Layers className="w-7 h-7" />
               </div>
               <h3 className="text-2xl font-bold text-[var(--color-text)]">{t.viewAllProjects}</h3>
               <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed">
                 {t.viewAllProjectsDesc}
               </p>
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white mt-2">
+              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white mt-2">
                 {t.viewAllProjects}
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>

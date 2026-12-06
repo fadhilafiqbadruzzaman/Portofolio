@@ -33,7 +33,7 @@ export function ProjectDetailClient({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-24">
       <Link
         href={`/${locale}/projects`}
-        className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[#e07a9c] transition-colors mb-8"
+        className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)] transition-colors mb-8"
       >
         <ArrowLeft className="w-4 h-4" />
         {t.backToProjects}
@@ -79,7 +79,7 @@ export function ProjectDetailClient({
               href={project.links.live}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold bg-[#550000] text-white hover:bg-[#750000] transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               Live Preview
@@ -90,7 +90,7 @@ export function ProjectDetailClient({
               href={project.links.github}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#d4547e]/60 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#801515]/60 transition-colors"
             >
               <GithubIcon className="w-3.5 h-3.5" />
               GitHub
@@ -101,7 +101,7 @@ export function ProjectDetailClient({
               href={project.links.appstore}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#d4547e]/60 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#801515]/60 transition-colors"
             >
               <Smartphone className="w-3.5 h-3.5" />
               App Store
@@ -112,7 +112,7 @@ export function ProjectDetailClient({
               href={project.links.playstore}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#d4547e]/60 transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-card)] hover:border-[#801515]/60 transition-colors"
             >
               <Smartphone className="w-3.5 h-3.5" />
               Google Play
@@ -156,7 +156,7 @@ export function ProjectDetailClient({
                   onClick={() =>
                     setSlide((s) => (s - 1 + screenshots.length) % screenshots.length)
                   }
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#d4547e] transition-colors"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#550000] transition-colors"
                   aria-label="Previous"
                 >
                   <ChevronLeft className="w-5 h-5" />
@@ -164,7 +164,7 @@ export function ProjectDetailClient({
                 <button
                   type="button"
                   onClick={() => setSlide((s) => (s + 1) % screenshots.length)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#d4547e] transition-colors"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 text-white flex items-center justify-center hover:bg-[#550000] transition-colors"
                   aria-label="Next"
                 >
                   <ChevronRight className="w-5 h-5" />
@@ -180,7 +180,7 @@ export function ProjectDetailClient({
                   type="button"
                   onClick={() => setSlide(idx)}
                   className={`h-2 rounded-full transition-all ${
-                    idx === slide ? "w-6 bg-[#d4547e]" : "w-2 bg-[var(--color-border)]"
+                    idx === slide ? "w-6 bg-[#801515]" : "w-2 bg-[var(--color-border)]"
                   }`}
                   aria-label={`Slide ${idx + 1}`}
                 />
@@ -208,7 +208,7 @@ export function ProjectDetailClient({
                     key={idx}
                     className="flex items-start gap-3 text-sm text-[var(--color-text-secondary)]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#d4547e] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[var(--color-primary-text)] shrink-0 mt-0.5" />
                     <span>{feat}</span>
                   </li>
                 ))}

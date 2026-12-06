@@ -1,6 +1,7 @@
 import React from "react";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getPortfolioBundle } from "@/lib/data";
+import { readLocalStore } from "@/lib/local-store";
 import { getAdminSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import { ContactMessage } from "@/types/portfolio";
 import { AdminDashboardClient } from "@/components/admin/AdminDashboardClient";
@@ -23,6 +24,8 @@ export default async function AdminPage() {
       .select("*")
       .order("created_at", { ascending: false });
     messages = (data as ContactMessage[]) || [];
+  } else {
+    messages = readLocalStore().contact_messages;
   }
 
   return (

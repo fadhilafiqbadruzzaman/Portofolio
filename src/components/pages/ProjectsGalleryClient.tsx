@@ -34,12 +34,12 @@ export function ProjectsGalleryClient({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-24">
       <div className="max-w-2xl">
-        <p className="text-xs font-semibold tracking-[0.25em] text-[#d4547e] uppercase">
+        <p className="text-xs font-semibold tracking-[0.25em] text-[var(--color-primary-text)] uppercase">
           {t.eyebrow}
         </p>
         <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-[var(--color-text)]">
           {t.titlePrefix}{" "}
-          <span className="font-display-serif italic font-semibold text-[#e07a9c]">
+          <span className="font-display-serif italic font-semibold text-[var(--color-primary-text)]">
             {t.titleAccent}
           </span>
         </h1>
@@ -55,7 +55,7 @@ export function ProjectsGalleryClient({
           onClick={() => setActiveCategory("ALL")}
           className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
             activeCategory === "ALL"
-              ? "bg-[#d4547e] text-white border-[#d4547e]"
+              ? "bg-[#550000] text-white border-[#801515]"
               : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
           }`}
         >
@@ -68,7 +68,7 @@ export function ProjectsGalleryClient({
             onClick={() => setActiveCategory(cat)}
             className={`px-4 py-1.5 rounded-full text-xs font-medium border transition-colors ${
               activeCategory === cat
-                ? "bg-[#d4547e] text-white border-[#d4547e]"
+                ? "bg-[#550000] text-white border-[#801515]"
                 : "border-[var(--color-border)] text-[var(--color-text-secondary)] hover:text-[var(--color-text)]"
             }`}
           >
@@ -86,7 +86,7 @@ export function ProjectsGalleryClient({
             <Link
               key={proj.id}
               href={`/${locale}/projects/${proj.slug}`}
-              className="group rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden hover:border-[#d4547e]/60 transition-all flex flex-col justify-between"
+              className="group rounded-3xl border border-[var(--color-border)] bg-[var(--color-card)] overflow-hidden hover:border-[#801515]/60 transition-all flex flex-col justify-between"
             >
               <div
                 className="h-48 sm:h-56 relative border-b border-[var(--color-border)] bg-dot-grid flex items-center justify-center p-6 overflow-hidden"
@@ -122,12 +122,12 @@ export function ProjectsGalleryClient({
                 <div>
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-xs font-medium text-[#e07a9c]">{cat}</p>
+                      <p className="text-xs font-medium text-[var(--color-primary-text)]">{cat}</p>
                       <h2 className="mt-1 text-xl font-bold text-[var(--color-text)]">
                         {proj.title}
                       </h2>
                     </div>
-                    <ArrowUpRight className="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[#d4547e] transition-colors shrink-0" />
+                    <ArrowUpRight className="w-5 h-5 text-[var(--color-text-tertiary)] group-hover:text-[var(--color-primary-text)] transition-colors shrink-0" />
                   </div>
                   <p className="mt-3 text-sm text-[var(--color-text-secondary)] leading-relaxed">
                     {summary}

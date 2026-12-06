@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/auth";
 import { getPortfolioBundle } from "@/lib/data";
+import { readLocalStore } from "@/lib/local-store";
 import { getAdminSupabase, isSupabaseAdminConfigured, isSupabaseConfigured } from "@/lib/supabase";
 import { ContactMessage } from "@/types/portfolio";
 
@@ -19,6 +20,8 @@ export async function GET() {
       .select("*")
       .order("created_at", { ascending: false });
     messages = (data as ContactMessage[]) || [];
+  } else {
+    messages = readLocalStore().contact_messages;
   }
 
   return NextResponse.json({

@@ -166,7 +166,7 @@ export function SkillsSection({
   }, []);
 
   return (
-    <section id="skills" ref={sectionRef} className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="skills" ref={sectionRef} className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
       <div className="mb-10 sm:mb-12">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.skills}
@@ -178,7 +178,7 @@ export function SkillsSection({
         {skills.map((skill) => (
           <div
             key={skill.id}
-            className="skill-card spotlight-card group relative rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 overflow-hidden shadow-sm hover:border-[#d4547e]/45 hover:-translate-y-0.5 transition-all duration-300"
+            className="skill-card spotlight-card group relative rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-4 sm:p-5 flex flex-col items-center justify-center text-center gap-3 overflow-hidden shadow-sm hover:border-[#801515]/55 hover:-translate-y-0.5 transition-all duration-300"
           >
             <div
               aria-hidden="true"

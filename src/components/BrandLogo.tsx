@@ -19,8 +19,8 @@ export function BrandLogo({
       >
         <defs>
           <linearGradient id="logoGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#d4547e" />
-            <stop offset="100%" stopColor="#f0adc3" />
+            <stop offset="0%" stopColor="#550000" />
+            <stop offset="100%" stopColor="#c83e3e" />
           </linearGradient>
         </defs>
         <path
@@ -30,7 +30,7 @@ export function BrandLogo({
           strokeLinecap="round"
           strokeLinejoin="round"
         />
-        <circle cx="20" cy="31.5" r="1.6" fill="#d4547e" />
+        <circle cx="20" cy="31.5" r="1.6" fill="#801515" />
       </svg>
       <span className="sr-only">{monogram}</span>
     </div>

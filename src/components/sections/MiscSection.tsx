@@ -40,13 +40,13 @@ export function MiscSection({
   };
 
   return (
-    <section id="misc" className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="misc" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
       <div className="mb-8 flex items-end justify-between gap-4">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.misc}
         </h2>
         <span className="text-xs text-[var(--color-text-tertiary)] flex items-center gap-1.5">
-          <Sparkles className="w-3.5 h-3.5 text-[#d4547e]" />
+          <Sparkles className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
           {t.miscHint}
         </span>
       </div>
@@ -105,10 +105,10 @@ export function MiscSection({
       <div className="mt-5 text-center">
         <Link
           href={`/${locale}/wall`}
-          className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[#e07a9c] transition-colors"
+          className="inline-flex items-center gap-2 text-xs sm:text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)] transition-colors"
         >
           <span>{linkText}</span>
-          <ArrowRight className="w-3.5 h-3.5 text-[#d4547e]" />
+          <ArrowRight className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
         </Link>
       </div>
     </section>

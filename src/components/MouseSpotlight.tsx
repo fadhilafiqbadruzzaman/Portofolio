@@ -31,7 +31,7 @@ export function MouseSpotlight() {
     const tick = () => {
       curX += (targetX - curX) * 0.12;
       curY += (targetY - curY) * 0.12;
-      el.style.background = `radial-gradient(520px circle at ${curX}px ${curY}px, rgba(212, 84, 126, 0.085), transparent 65%)`;
+      el.style.background = `radial-gradient(520px circle at ${curX}px ${curY}px, rgba(139, 16, 16, 0.11), transparent 65%)`;
       raf = requestAnimationFrame(tick);
     };
 

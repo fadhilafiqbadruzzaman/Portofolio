@@ -1,9 +1,46 @@
+import crypto from "crypto";
+import fs from "fs";
+import path from "path";
 import { NextRequest, NextResponse } from "next/server";
+import { normalizeAccentColor } from "@/lib/data";
+import { insertLocalRecord, readLocalStore } from "@/lib/local-store";
+import { checkRateLimit, getClientIp } from "@/lib/rate-limit";
+import { isValidHexColor, stripControlChars } from "@/lib/security";
 import { getAdminSupabase, getPublicSupabase, isSupabaseConfigured } from "@/lib/supabase";
 
+const WALL_MAX_POSTS = 10;
+const WALL_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const MAX_DRAWING_DATA_URL_LEN = 500_000;
+
+function parseSafePngDataUrl(raw: string): Buffer | null {
+  if (!raw || raw.length > MAX_DRAWING_DATA_URL_LEN) return null;
+  const match = /^data:image\/png;base64,([A-Za-z0-9+/=]+)$/.exec(raw);
+  if (!match) return null;
+
+  const buffer = Buffer.from(match[1], "base64");
+  if (
+    buffer.length < 8 ||
+    buffer.length > 380_000 ||
+    buffer[0] !== 0x89 ||
+    buffer[1] !== 0x50 ||
+    buffer[2] !== 0x4e ||
+    buffer[3] !== 0x47
+  ) {
+    return null;
+  }
+  return buffer;
+}
+
 export async function GET() {
+  if (!isSupabaseConfigured()) {
+    const pins = readLocalStore().board_pins.map((p) => ({
+      ...p,
+      color: normalizeAccentColor(p.color, "#550000"),
+    }));
+    return NextResponse.json({ pins, supabaseConnected: false });
+  }
   const supabase = getPublicSupabase();
-  if (!supabase || !isSupabaseConfigured()) {
+  if (!supabase) {
     return NextResponse.json({ pins: [], supabaseConnected: false });
   }
   const { data, error } = await supabase
@@ -13,32 +50,65 @@ export async function GET() {
     .limit(50);
 
   if (error) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error("[api/wall GET]", error.message);
+    return NextResponse.json({ error: "Gagal memuat visitor wall." }, { status: 500 });
   }
-  return NextResponse.json({ pins: data || [], supabaseConnected: true });
+  const pins = (data || []).map((p) => ({
+    ...p,
+    color: normalizeAccentColor(p.color, "#550000"),
+  }));
+  return NextResponse.json({ pins, supabaseConnected: true });
 }
 
 export async function POST(req: NextRequest) {
+  const ip = getClientIp(req);
+  const limit = checkRateLimit("wall-submit", ip, WALL_MAX_POSTS, WALL_WINDOW_MS);
+  if (!limit.allowed) {
+    return NextResponse.json(
+      { error: `Terlalu banyak kiriman. Coba lagi dalam ${limit.retryAfterSeconds} detik.` },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSeconds) } }
+    );
+  }
+
   try {
     const body = await req.json();
-    const authorName = String(body.author_name || "").trim().slice(0, 60);
-    const authorHandle = String(body.author_handle || "").trim().slice(0, 60);
-    const note = String(body.note || "").trim().slice(0, 180);
-    const color = String(body.color || "#d4547e").slice(0, 20);
-    const drawingDataUrl = String(body.drawing_data_url || "");
+    const authorName = stripControlChars(String(body?.author_name || "")).trim().slice(0, 60);
+    const authorHandle = stripControlChars(String(body?.author_handle || "")).trim().slice(0, 60);
+    const note = stripControlChars(String(body?.note || "")).trim().slice(0, 180);
+    const rawColor = String(body?.color || "").trim();
+    const color = isValidHexColor(rawColor) ? rawColor : "#550000";
+    const drawingDataUrl = typeof body?.drawing_data_url === "string" ? body.drawing_data_url : "";
 
     if (!authorName) {
       return NextResponse.json({ error: "Name is required." }, { status: 400 });
     }
 
-    if (!isSupabaseConfigured()) {
+    const pngBuffer = drawingDataUrl ? parseSafePngDataUrl(drawingDataUrl) : null;
+    if (drawingDataUrl && !pngBuffer) {
       return NextResponse.json(
-        {
-          error:
-            "Supabase is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local to persist visitor pins.",
-        },
-        { status: 503 }
+        { error: "Gambar tidak valid atau melebihi batas ukuran." },
+        { status: 400 }
       );
+    }
+
+    if (!isSupabaseConfigured()) {
+      let drawingUrl = "";
+      if (pngBuffer) {
+        const dir = path.join(process.cwd(), "public", "uploads", "drawings");
+        fs.mkdirSync(dir, { recursive: true });
+        const filename = `pin-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.png`;
+        fs.writeFileSync(path.join(dir, filename), pngBuffer);
+        drawingUrl = `/uploads/drawings/${filename}`;
+      }
+      const pin = insertLocalRecord("board_pins", {
+        author_name: authorName,
+        author_handle: authorHandle,
+        note,
+        color,
+        drawing_url: drawingUrl,
+        avatar_url: "",
+      });
+      return NextResponse.json({ pin, local: true }, { status: 201 });
     }
 
     const supabase = getAdminSupabase() || getPublicSupabase();
@@ -47,14 +117,12 @@ export async function POST(req: NextRequest) {
     }
 
     let drawingUrl = "";
-    if (drawingDataUrl.startsWith("data:image/png;base64,")) {
-      const base64 = drawingDataUrl.replace(/^data:image\/png;base64,/, "");
-      const buffer = Buffer.from(base64, "base64");
-      const filename = `pin-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.png`;
+    if (pngBuffer) {
+      const filename = `pin-${Date.now()}-${crypto.randomBytes(4).toString("hex")}.png`;
 
       const { error: uploadErr } = await supabase.storage
         .from("drawings")
-        .upload(filename, buffer, {
+        .upload(filename, pngBuffer, {
           contentType: "image/png",
           upsert: false,
         });
@@ -63,7 +131,6 @@ export async function POST(req: NextRequest) {
         const { data: pub } = supabase.storage.from("drawings").getPublicUrl(filename);
         drawingUrl = pub.publicUrl;
       } else {
-        // Fallback to storing compressed data URL if bucket policy wasn't created yet
         drawingUrl = drawingDataUrl.length < 150000 ? drawingDataUrl : "";
       }
     }
@@ -82,7 +149,8 @@ export async function POST(req: NextRequest) {
       .single();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error("[api/wall POST]", error.message);
+      return NextResponse.json({ error: "Gagal menyimpan pin." }, { status: 500 });
     }
 
     return NextResponse.json({ pin: data }, { status: 201 });

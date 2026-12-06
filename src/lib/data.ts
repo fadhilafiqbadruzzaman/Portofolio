@@ -8,6 +8,8 @@ import {
   DEFAULT_SKILLS,
   DEFAULT_STICKERS,
 } from "@/lib/default-data";
+import { readLocalStore } from "@/lib/local-store";
+import { sanitizeSafeUrl } from "@/lib/security";
 import { getAdminSupabase, getPublicSupabase, isSupabaseConfigured } from "@/lib/supabase";
 import {
   AchievementItem,
@@ -21,20 +23,100 @@ import {
   StickerItem,
 } from "@/types/portfolio";
 
+const LEGACY_PINK_HEX = new Set([
+  "#d4547e",
+  "#e07a9c",
+  "#a83d62",
+  "#f0adc3",
+  "#b83260",
+  "#fdf0f4",
+  "#f9d8e3",
+]);
+
+/** Maps legacy pink accent hex codes persisted in DB/store to maroon. */
+export function normalizeAccentColor(color: string | undefined, maroon = "#9e1b1b"): string {
+  const raw = (color || "").trim();
+  if (!raw) return maroon;
+  return LEGACY_PINK_HEX.has(raw.toLowerCase()) ? maroon : raw;
+}
+
+function normalizeBundleColors(bundle: PortfolioBundle): PortfolioBundle {
+  return {
+    ...bundle,
+    settings: {
+      ...bundle.settings,
+      cv_url: sanitizeSafeUrl(bundle.settings.cv_url) || "/cv.pdf",
+      booking_url: sanitizeSafeUrl(bundle.settings.booking_url),
+      social_github: sanitizeSafeUrl(bundle.settings.social_github),
+      social_linkedin: sanitizeSafeUrl(bundle.settings.social_linkedin),
+      kpis: (bundle.settings.kpis || []).map((k) => ({
+        ...k,
+        color: normalizeAccentColor(k.color),
+      })),
+    },
+    experiences: bundle.experiences.map((e) => ({
+      ...e,
+      color: normalizeAccentColor(e.color),
+    })),
+    skills: bundle.skills.map((s) => ({
+      ...s,
+      color: normalizeAccentColor(s.color),
+    })),
+    projects: bundle.projects.map((p) => ({
+      ...p,
+      icon_url: sanitizeSafeUrl(p.icon_url),
+      screenshots: (p.screenshots || []).map((u) => sanitizeSafeUrl(u)).filter(Boolean),
+      links: {
+        github: sanitizeSafeUrl(p.links?.github) || undefined,
+        live: sanitizeSafeUrl(p.links?.live) || undefined,
+        appstore: sanitizeSafeUrl(p.links?.appstore) || undefined,
+        playstore: sanitizeSafeUrl(p.links?.playstore) || undefined,
+        microsoft: sanitizeSafeUrl(p.links?.microsoft) || undefined,
+      },
+      accent_color: normalizeAccentColor(p.accent_color),
+    })),
+    achievements: bundle.achievements.map((a) => ({
+      ...a,
+      color: normalizeAccentColor(a.color),
+    })),
+    stickers: bundle.stickers.map((st) => ({
+      ...st,
+      image_url: sanitizeSafeUrl(st.image_url),
+    })),
+    blogPosts: bundle.blogPosts.map((b) => ({
+      ...b,
+      cover_url: sanitizeSafeUrl(b.cover_url),
+    })),
+    boardPins: bundle.boardPins.map((pin) => ({
+      ...pin,
+      avatar_url: sanitizeSafeUrl(pin.avatar_url),
+      drawing_url: sanitizeSafeUrl(pin.drawing_url, { allowPngDataUrl: true }),
+      color: normalizeAccentColor(pin.color, "#550000"),
+    })),
+  };
+}
+
+function readLocalBundle(includeUnpublishedBlog: boolean): PortfolioBundle {
+  const local = readLocalStore();
+  return normalizeBundleColors({
+    settings: local.settings,
+    experiences: [...local.experiences].sort((a, b) => a.sort_order - b.sort_order),
+    skills: [...local.skills].sort((a, b) => a.sort_order - b.sort_order),
+    projects: [...local.projects].sort((a, b) => a.sort_order - b.sort_order),
+    achievements: [...local.achievements].sort((a, b) => a.sort_order - b.sort_order),
+    stickers: [...local.stickers].sort((a, b) => a.sort_order - b.sort_order),
+    blogPosts: includeUnpublishedBlog
+      ? local.blog_posts
+      : local.blog_posts.filter((p) => p.published),
+    boardPins: local.board_pins,
+    supabaseConnected: false,
+  });
+}
+
 export async function getPortfolioBundle(includeUnpublishedBlog = false): Promise<PortfolioBundle> {
   const supabase = includeUnpublishedBlog ? getAdminSupabase() : getPublicSupabase();
   if (!supabase || !isSupabaseConfigured()) {
-    return {
-      settings: DEFAULT_SITE_SETTINGS,
-      experiences: DEFAULT_EXPERIENCES,
-      skills: DEFAULT_SKILLS,
-      projects: DEFAULT_PROJECTS,
-      achievements: DEFAULT_ACHIEVEMENTS,
-      stickers: DEFAULT_STICKERS,
-      blogPosts: DEFAULT_BLOG_POSTS,
-      boardPins: DEFAULT_BOARD_PINS,
-      supabaseConnected: false,
-    };
+    return readLocalBundle(includeUnpublishedBlog);
   }
 
   try {
@@ -92,7 +174,7 @@ export async function getPortfolioBundle(includeUnpublishedBlog = false): Promis
     const boardPins =
       pinRes.data && pinRes.data.length > 0 ? (pinRes.data as BoardPin[]) : DEFAULT_BOARD_PINS;
 
-    return {
+    return normalizeBundleColors({
       settings,
       experiences,
       skills,
@@ -102,19 +184,9 @@ export async function getPortfolioBundle(includeUnpublishedBlog = false): Promis
       blogPosts,
       boardPins,
       supabaseConnected: !settingsRes.error,
-    };
+    });
   } catch {
-    return {
-      settings: DEFAULT_SITE_SETTINGS,
-      experiences: DEFAULT_EXPERIENCES,
-      skills: DEFAULT_SKILLS,
-      projects: DEFAULT_PROJECTS,
-      achievements: DEFAULT_ACHIEVEMENTS,
-      stickers: DEFAULT_STICKERS,
-      blogPosts: DEFAULT_BLOG_POSTS,
-      boardPins: DEFAULT_BOARD_PINS,
-      supabaseConnected: false,
-    };
+    return readLocalBundle(includeUnpublishedBlog);
   }
 }
 

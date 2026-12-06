@@ -31,7 +31,7 @@ export function AchievementsSection({
   const t = UI_COPY[locale].sections;
 
   return (
-    <section id="achievements" className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="achievements" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
       <div className="mb-10 sm:mb-12">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.achievements}

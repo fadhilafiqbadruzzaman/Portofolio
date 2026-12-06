@@ -22,11 +22,11 @@ export function CobeGlobe({
     if (!canvas) return;
 
     let rafId = 0;
-    let width = canvas.offsetWidth || 260;
+    let width = canvas.offsetWidth || 300;
 
     const onResize = () => {
       if (canvasRef.current) {
-        width = canvasRef.current.offsetWidth || 260;
+        width = canvasRef.current.offsetWidth || 300;
       }
     };
     window.addEventListener("resize", onResize);
@@ -43,8 +43,8 @@ export function CobeGlobe({
       mapSamples: 14000,
       mapBrightness: isDark ? 6 : 3.5,
       baseColor: isDark ? [0.16, 0.16, 0.18] : [0.85, 0.85, 0.88],
-      markerColor: [0.83, 0.33, 0.49], // #d4547e
-      glowColor: isDark ? [0.35, 0.12, 0.2] : [0.95, 0.75, 0.82],
+      markerColor: [0.65, 0.08, 0.08], // maroon (#550000-inspired high-contrast WebGL)
+      glowColor: isDark ? [0.33, 0.04, 0.04] : [0.88, 0.65, 0.65],
       markers: [{ location: [lat, lng], size: 0.08 }],
       scale: 1.05,
     });
@@ -92,7 +92,7 @@ export function CobeGlobe({
             pointerDelta.current = delta / 140;
           }
         }}
-        className="w-[210px] h-[210px] sm:w-[240px] sm:h-[240px] max-w-full aspect-square cursor-grab touch-pan-y"
+        className="w-[250px] h-[250px] sm:w-[295px] sm:h-[295px] max-w-full aspect-square cursor-grab touch-pan-y"
       />
     </div>
   );

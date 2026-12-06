@@ -26,7 +26,7 @@ export function Field({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+        className="w-full px-3.5 py-2 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
       />
     </div>
   );
@@ -55,7 +55,7 @@ export function TextAreaField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3.5 py-2 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+        className="w-full px-3.5 py-2 rounded-xl text-sm border border-[var(--color-border)] bg-[var(--color-bg-secondary)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
       />
     </div>
   );
@@ -103,11 +103,11 @@ export function UploadButton({
   };
 
   return (
-    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[#d4547e] cursor-pointer transition-colors">
+    <label className="inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold border border-[var(--color-border)] bg-[var(--color-bg-secondary)] hover:border-[#801515] cursor-pointer transition-colors">
       {uploading ? (
-        <Loader2 className="w-3.5 h-3.5 animate-spin text-[#d4547e]" />
+        <Loader2 className="w-3.5 h-3.5 animate-spin text-[var(--color-primary-text)]" />
       ) : (
-        <Upload className="w-3.5 h-3.5 text-[#d4547e]" />
+        <Upload className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
       )}
       <span>{uploading ? "Uploading..." : label}</span>
       <input type="file" accept={accept} onChange={handleFile} className="hidden" />

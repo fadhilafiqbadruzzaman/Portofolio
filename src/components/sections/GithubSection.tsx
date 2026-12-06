@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useSyncExternalStore } from "react";
 import { ActivityCalendar, Activity } from "react-activity-calendar";
 import { BookMarked, Star, Users } from "lucide-react";
 import { Locale } from "@/types/portfolio";
@@ -24,6 +24,8 @@ function buildFallbackActivities(): Activity[] {
   return days;
 }
 
+const emptySubscribe = () => () => {};
+
 export function GithubSection({
   locale,
   username,
@@ -32,10 +34,17 @@ export function GithubSection({
   username: string;
 }) {
   const { theme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const t = UI_COPY[locale].sections;
   const cleanUser = username.trim() || "fadhilafiqbadruzzaman";
 
-  const [activities, setActivities] = useState<Activity[]>(() => buildFallbackActivities());
+  const [activities, setActivities] = useState<Activity[]>(() =>
+    typeof window !== "undefined" ? buildFallbackActivities() : []
+  );
   const [totalContributions, setTotalContributions] = useState<number>(0);
   const [followers, setFollowers] = useState<number>(0);
   const [repos, setRepos] = useState<number>(0);
@@ -97,7 +106,7 @@ export function GithubSection({
   }, [cleanUser]);
 
   return (
-    <section id="github" className="max-w-5xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+    <section id="github" className="max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
       <div className="mb-10 sm:mb-12">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
           {t.github}
@@ -111,7 +120,7 @@ export function GithubSection({
             href={`https://github.com/${cleanUser}`}
             target="_blank"
             rel="noreferrer"
-            className="text-sm font-semibold text-[#d4547e] hover:underline"
+            className="text-sm font-semibold text-[var(--color-primary-text)] hover:underline"
           >
             @{cleanUser}
           </a>
@@ -125,19 +134,29 @@ export function GithubSection({
 
         <div className="w-full overflow-x-auto pb-2">
           <div className="min-w-[680px]">
-            <ActivityCalendar
-              data={activities}
-              colorScheme={theme}
-              blockSize={12}
-              blockMargin={3}
-              blockRadius={3}
-              fontSize={11}
-              showTotalCount={false}
-              theme={{
-                light: ["#eeeef2", "#f9d8e3", "#f0adc3", "#e07a9c", "#d4547e"],
-                dark: ["#141416", "#4a1c2d", "#7c2c49", "#b03d66", "#d4547e"],
-              }}
-            />
+            {mounted && activities.length > 0 ? (
+              <ActivityCalendar
+                data={activities}
+                colorScheme={theme}
+                blockSize={12}
+                blockMargin={3}
+                blockRadius={3}
+                fontSize={11}
+                showTotalCount={false}
+                labels={{
+                  legend: {
+                    less: locale === "id" ? "Sedikit" : "Less",
+                    more: locale === "id" ? "Banyak" : "More",
+                  },
+                }}
+                theme={{
+                  light: ["#eeeef2", "#f9d6d6", "#e59999", "#9e2a2b", "#550000"],
+                  dark: ["#141416", "#330000", "#550000", "#801515", "#b82929"],
+                }}
+              />
+            ) : (
+              <div className="h-[138px] w-full rounded-xl bg-[var(--color-bg-secondary)] animate-pulse" />
+            )}
           </div>
         </div>
       </div>
@@ -145,7 +164,7 @@ export function GithubSection({
       {/* 3-Column Stats Row BELOW Heatmap (matching screenshot!) */}
       <div className="mt-4 grid grid-cols-3 gap-3 sm:gap-4">
         {[
-          { label: t.followers, value: followers, icon: Users, color: "#d4547e" },
+          { label: t.followers, value: followers, icon: Users, color: "#9e1b1b" },
           { label: t.repositories, value: repos, icon: BookMarked, color: "#3b82f6" },
           { label: t.stars, value: stars, icon: Star, color: "#f59e0b" },
         ].map((stat) => {

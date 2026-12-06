@@ -88,10 +88,10 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
             onMouseLeave={() => setHovered(false)}
             className="hidden md:flex pointer-events-auto relative items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-navbar)] backdrop-blur-xl shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-all duration-300 overflow-hidden"
           >
-            {/* Top Pink Glow Beam */}
+            {/* Top Maroon Glow Beam */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1.5px] bg-gradient-to-r from-transparent via-[#d4547e] to-transparent"
+              className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1.5px] bg-gradient-to-r from-transparent via-[#801515] to-transparent"
             />
             {!expanded ? (
               <button
@@ -99,7 +99,7 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
                 onClick={() => setHovered(true)}
                 className="px-5 py-2 text-xs font-medium tracking-wide text-[var(--color-text)] flex items-center gap-2 whitespace-nowrap"
               >
-                <span className="inline-block w-2 h-2 rounded-full bg-[#d4547e] shadow-[0_0_8px_#d4547e]" />
+                <span className="inline-block w-2 h-2 rounded-full bg-[#801515] shadow-[0_0_8px_#801515]" />
                 {greeting}
               </button>
             ) : (
@@ -112,7 +112,7 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
                       href={item.href}
                       className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 whitespace-nowrap ${
                         active
-                          ? "bg-[#d4547e]/15 text-[#e07a9c] border border-[#d4547e]/35 shadow-[0_0_14px_rgba(212,84,126,0.2)]"
+                          ? "bg-[#550000]/20 text-[var(--color-primary-text)] border border-[#801515]/45 shadow-[0_0_14px_rgba(128,21,21,0.25)]"
                           : "text-[var(--color-text-secondary)] hover:text-[var(--color-text)] hover:bg-[var(--color-bg-tertiary)]/70 border border-transparent"
                       }`}
                     >
@@ -131,11 +131,13 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
             className="md:hidden pointer-events-auto relative flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--color-border)] bg-[var(--color-navbar)] backdrop-blur-xl text-xs font-medium text-[var(--color-text)] shadow-lg"
             aria-label="Toggle Menu"
           >
-            <span className="inline-block w-2 h-2 rounded-full bg-[#d4547e] shadow-[0_0_8px_#d4547e]" />
+            <span className="inline-block w-2 h-2 rounded-full bg-[#801515] shadow-[0_0_8px_#801515]" />
             <span className="truncate max-w-[130px]">
               {mobileOpen ? "Menu" : greeting}
             </span>
-            {mobileOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
+            <span key={mobileOpen ? "close" : "open"} className="inline-flex">
+              {mobileOpen ? <X className="w-3.5 h-3.5" /> : <Menu className="w-3.5 h-3.5" />}
+            </span>
           </button>
 
           {/* Right: Command Palette Button */}
@@ -143,7 +145,7 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
             type="button"
             onClick={() => setCmdOpen(true)}
             aria-label={t.openCmd}
-            className="pointer-events-auto shrink-0 w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-navbar)] backdrop-blur-xl flex items-center justify-center text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[#e07a9c] hover:border-[#d4547e]/50 transition-all shadow-lg"
+            className="pointer-events-auto shrink-0 w-9 h-9 rounded-xl border border-[var(--color-border)] bg-[var(--color-navbar)] backdrop-blur-xl flex items-center justify-center text-sm font-semibold text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)] hover:border-[#801515]/55 transition-all shadow-lg"
             title="Command Palette (Ctrl/Cmd + K)"
           >
             ⌘
@@ -163,7 +165,7 @@ export function FloatingNavbar({ locale, projects, settings }: FloatingNavbarPro
                     onClick={() => setMobileOpen(false)}
                     className={`px-3 py-2.5 rounded-xl text-xs font-medium text-center transition-colors ${
                       active
-                        ? "bg-[#d4547e]/20 text-[#e07a9c] border border-[#d4547e]/40"
+                        ? "bg-[#550000]/20 text-[var(--color-primary-text)] border border-[#801515]/45"
                         : "text-[var(--color-text-secondary)] hover:bg-[var(--color-bg-tertiary)] border border-transparent"
                     }`}
                   >

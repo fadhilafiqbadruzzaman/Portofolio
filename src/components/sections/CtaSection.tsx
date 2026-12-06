@@ -19,7 +19,7 @@ export function CtaSection({
   const avail = locale === "id" ? settings.cta_availability_id : settings.cta_availability_en;
 
   return (
-    <section className="max-w-5xl mx-auto px-4 sm:px-6 pt-8 pb-20 sm:pb-28">
+    <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 sm:pb-28">
       {/* Section Header matching awrs.me screenshot */}
       <div className="mb-8 sm:mb-10">
         <h2 className="text-2xl sm:text-4xl font-bold tracking-tight section-heading-underline">
@@ -27,11 +27,11 @@ export function CtaSection({
         </h2>
       </div>
 
-      <div className="spotlight-card relative rounded-3xl border border-[#d4547e]/25 bg-[var(--color-card)] p-8 sm:p-14 text-center overflow-hidden shadow-[0_12px_50px_rgba(212,84,126,0.12)]">
+      <div className="spotlight-card relative rounded-3xl border border-[#801515]/35 bg-[var(--color-card)] p-8 sm:p-14 text-center overflow-hidden shadow-[0_12px_50px_rgba(85,0,0,0.2)]">
         {/* Aurora Drift Backdrop */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full bg-gradient-to-r from-[#d4547e]/25 via-[#f0adc3]/30 to-[#d4547e]/20 blur-[80px] animate-aurora"
+          className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full bg-gradient-to-r from-[#550000]/30 via-[#9e1b1b]/30 to-[#550000]/25 blur-[80px] animate-aurora"
         />
 
         <div className="relative z-10 max-w-2xl mx-auto">
@@ -47,7 +47,7 @@ export function CtaSection({
           <div className="mt-8">
             <Link
               href={`/${locale}/contact`}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#d4547e] text-white hover:bg-[#a83d62] shadow-[0_8px_24px_rgba(212,84,126,0.35)] transition-all hover:scale-105"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-semibold bg-[#550000] text-white hover:bg-[#750000] shadow-[0_8px_24px_rgba(85,0,0,0.45)] transition-all hover:scale-105"
             >
               {t.getInTouch}
               <ArrowRight className="w-4 h-4" />

@@ -41,12 +41,12 @@ export function BlogListClient({
     <div className="max-w-5xl mx-auto px-4 sm:px-6 pt-28 sm:pt-36 pb-24">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold tracking-[0.25em] text-[#d4547e] uppercase">
+          <p className="text-xs font-semibold tracking-[0.25em] text-[var(--color-primary-text)] uppercase">
             {t.eyebrow}
           </p>
           <h1 className="mt-2 text-3xl sm:text-5xl font-black tracking-tight text-[var(--color-text)]">
             {t.titlePrefix}{" "}
-            <span className="font-display-serif italic font-semibold text-[#e07a9c]">
+            <span className="font-display-serif italic font-semibold text-[var(--color-primary-text)]">
               {t.titleAccent}
             </span>
           </h1>
@@ -59,9 +59,9 @@ export function BlogListClient({
           href="/feed.xml"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text-secondary)] hover:text-[#e07a9c] self-start sm:self-auto"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-medium border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text-secondary)] hover:text-[var(--color-primary-text)] self-start sm:self-auto"
         >
-          <Rss className="w-3.5 h-3.5 text-[#d4547e]" />
+          <Rss className="w-3.5 h-3.5 text-[var(--color-primary-text)]" />
           RSS Feed
         </a>
       </div>
@@ -74,7 +74,7 @@ export function BlogListClient({
             onClick={() => setSelectedTag("ALL")}
             className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
               selectedTag === "ALL"
-                ? "bg-[#d4547e] text-white border-[#d4547e]"
+                ? "bg-[#550000] text-white border-[#801515]"
                 : "border-[var(--color-border)] text-[var(--color-text-secondary)]"
             }`}
           >
@@ -87,7 +87,7 @@ export function BlogListClient({
               onClick={() => setSelectedTag(tag)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-medium border transition-colors ${
                 selectedTag === tag
-                  ? "bg-[#d4547e] text-white border-[#d4547e]"
+                  ? "bg-[#550000] text-white border-[#801515]"
                   : "border-[var(--color-border)] text-[var(--color-text-secondary)]"
               }`}
             >
@@ -102,7 +102,7 @@ export function BlogListClient({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
-            className="w-full pl-9 pr-3 py-2 rounded-full text-xs border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)] focus:outline-none focus:border-[#d4547e]"
+            className="w-full pl-9 pr-3 py-2 rounded-full text-xs border border-[var(--color-border)] bg-[var(--color-card)] text-[var(--color-text)] focus:outline-none focus:border-[#801515]"
           />
         </div>
       </div>
@@ -111,10 +111,10 @@ export function BlogListClient({
       {featured && (
         <Link
           href={`/${locale}/blog/${featured.slug}`}
-          className="mt-8 block rounded-3xl border border-[#d4547e]/35 bg-[var(--color-card)] p-6 sm:p-8 hover:bg-[var(--color-card-hover)] transition-colors group"
+          className="mt-8 block rounded-3xl border border-[#801515]/35 bg-[var(--color-card)] p-6 sm:p-8 hover:bg-[var(--color-card-hover)] transition-colors group"
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-            <span className="px-2.5 py-0.5 rounded-full bg-[#d4547e]/15 text-[#e07a9c] font-semibold">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#550000]/15 text-[var(--color-primary-text)] font-semibold">
               {t.featured}
             </span>
             <span className="text-[var(--color-text-tertiary)]">
@@ -127,7 +127,7 @@ export function BlogListClient({
               · {featured.reading_minutes} {t.minRead}
             </span>
           </div>
-          <h2 className="mt-4 text-xl sm:text-3xl font-bold text-[var(--color-text)] group-hover:text-[#e07a9c] transition-colors">
+          <h2 className="mt-4 text-xl sm:text-3xl font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary-text)] transition-colors">
             {locale === "id" ? featured.title_id : featured.title_en}
           </h2>
           <p className="mt-3 text-sm sm:text-base text-[var(--color-text-secondary)] max-w-3xl leading-relaxed">
@@ -152,7 +152,7 @@ export function BlogListClient({
           <Link
             key={post.id}
             href={`/${locale}/blog/${post.slug}`}
-            className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 hover:border-[#d4547e]/50 transition-colors flex flex-col justify-between group"
+            className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-card)] p-6 hover:border-[#801515]/50 transition-colors flex flex-col justify-between group"
           >
             <div>
               <div className="flex items-center justify-between text-xs font-mono text-[var(--color-text-tertiary)]">
@@ -162,9 +162,9 @@ export function BlogListClient({
                     { year: "numeric", month: "short", day: "numeric" }
                   )}
                 </span>
-                <ArrowUpRight className="w-4 h-4 group-hover:text-[#d4547e] transition-colors" />
+                <ArrowUpRight className="w-4 h-4 group-hover:text-[var(--color-primary-text)] transition-colors" />
               </div>
-              <h3 className="mt-3 text-lg font-bold text-[var(--color-text)] group-hover:text-[#e07a9c] transition-colors">
+              <h3 className="mt-3 text-lg font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary-text)] transition-colors">
                 {locale === "id" ? post.title_id : post.title_en}
               </h3>
               <p className="mt-2 text-xs sm:text-sm text-[var(--color-text-secondary)] line-clamp-3">
